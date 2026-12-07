@@ -11,7 +11,7 @@ export default function Todos() {
   useEffect(() => {
     fetch(API)
       .then((r) => r.json())
-      .then((data) => setList(Array.isArray(data) ? data : []))
+      .then((data) => setList((prev) => (prev.length ? prev : Array.isArray(data) ? data : [])))
       .catch(() => setError("Can't reach the server right now. Please try again in a moment."))
       .finally(() => setLoading(false));
   }, []);
@@ -25,7 +25,7 @@ export default function Todos() {
         body: JSON.stringify({ text }),
       });
       const todo = await res.json();
-      setList([...list, todo]);
+      setList((prev) => [...prev, todo]);
       setText("");
       setError("");
     } catch {
